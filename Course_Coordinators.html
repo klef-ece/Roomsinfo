@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFICE OF DIRECTOR (REGISTRATIONS) - Course Coordinators</title>
+<style>
+  :root {
+    --ink: #1b2a41; --ink-soft: #46576b; --muted: #8392a3;
+    --page: #eef2f7; --panel: #ffffff; --line: #dbe3ec; --line-soft: #ebf0f5;
+    --dark: #14233a; --darker: #0b1727; --gold: #d9a441;
+    --side: #dde6f1;
+    --dl: #f26a1b; --dl-dark: #cf560d;
+    font-variant-numeric: tabular-nums;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--page); color: var(--ink); }
+
+  /* ---------- header ---------- */
+  .banner { background: linear-gradient(135deg, #0b1727 0%, #17325a 55%, #1f4a82 100%); color: #fff; text-align: center; padding: 30px 20px 26px; border-bottom: 5px solid var(--gold); }
+  .banner h1 { margin: 0; font-size: clamp(22px, 3.2vw, 40px); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .banner h2 { margin: 10px 0 0; font-size: clamp(14px, 1.6vw, 20px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .tabs { background: #2a4266; padding: 10px 28px 0; display: flex; gap: 6px; border-bottom: 4px solid var(--gold); box-shadow: 0 2px 8px rgba(15,30,55,.25); position: sticky; top: 0; z-index: 20; }
+  .tab-btn { font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .05em; padding: 13px 30px; border: none; background: #4a6894; color: #e4ecf7; cursor: pointer; width: auto; border-radius: 10px 10px 0 0; text-transform: uppercase; }
+  a.tab-btn { text-decoration: none; display: inline-block; }
+  .tab-btn:hover { background: #5a78a4; color: #fff; }
+  .tab-btn.active { background: #0f1f38; color: #fff; box-shadow: inset 0 3px 0 var(--gold); }
+
+  .tab-panel { display: none; max-width: 1760px; margin: 0 auto; padding: 26px 28px 60px; gap: 26px; align-items: start; grid-template-columns: 340px 1fr; }
+  .tab-panel.active { display: grid; }
+  @media (max-width: 900px) { .tab-panel.active { grid-template-columns: 1fr; } }
+  main { min-width: 0; }
+
+  /* ---------- side panel ---------- */
+  .sidebar { background: var(--side); border: 1px solid #b9c8da; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(15,30,55,.18); position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto; }
+  .sidebar-title { background: var(--darker); color: #fff; padding: 14px 18px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .sidebar-title::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+
+  /* every filter region: a dark separator bar with its own accent colour */
+  .sb-section { --rc: #0d9488; --rc-soft: #d5f1ee; border-bottom: 3px solid var(--darker); padding: 0 0 14px; }
+  .sb-section.rg-natures { --rc: #0d9488; --rc-soft: #d5f1ee; }
+  .sb-section.rg-years   { --rc: #7c3aed; --rc-soft: #e9ddfd; }
+  .sb-section.rg-regs    { --rc: #be185d; --rc-soft: #fbdbe9; }
+  .sb-section.rg-ays     { --rc: #2563eb; --rc-soft: #d9e6fd; }
+  .sb-section.rg-status  { --rc: #a21caf; --rc-soft: #f6dcf8; }
+  .sb-section.rg-sems    { --rc: #15803d; --rc-soft: #d6f1de; }
+  .sb-section.rg-codes   { --rc: #0e7490; --rc-soft: #d3eef5; }
+  .sb-section.rg-descs   { --rc: #4338ca; --rc-soft: #dcdcfa; }
+  .sb-section.rg-parent  { --rc: #0d9488; --rc-soft: #d5f1ee; }
+  .sb-section.rg-child   { --rc: #7c3aed; --rc-soft: #e9ddfd; }
+  .sb-section.rg-buckets { --rc: #a16207; --rc-soft: #f6e8c4; }
+  .sb-title { background: var(--dark); color: #fff; border-left: 8px solid var(--rc); padding: 11px 16px; margin: 0 0 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .sb-title .cnt { color: #fff; background: var(--rc); text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 11px; padding: 2px 9px; border-radius: 999px; }
+  .sb-title .cnt:empty { display: none; }
+
+  .chip-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0 16px; }
+  .chip { border: 2px solid var(--rc); border-radius: 8px; padding: 6px 8px; min-height: 40px; font-size: 12.5px; line-height: 1.2; font-weight: 700; cursor: pointer; user-select: none; background: var(--rc-soft); color: var(--rc); transition: all .12s; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; }
+  .chip:hover { background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .chip.active { background: var(--rc); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+
+  input[type="text"] { font: inherit; font-size: 13px; padding: 9px 11px; border-radius: 8px; border: 2px solid #b4c2d3; margin: 0 16px; width: calc(100% - 32px); background: #fff; color: var(--ink); }
+  input[type="text"]:focus { outline: none; border-color: var(--rc); }
+  .pick-list { max-height: 210px; overflow-y: auto; margin: 8px 16px 0; background: #fff; border: 2px solid var(--rc); border-radius: 8px; }
+  .pick-item { display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; font-size: 12.5px; border-bottom: 1px solid var(--line-soft); cursor: pointer; line-height: 1.35; }
+  .pick-item:last-child { border-bottom: none; }
+  .pick-item:hover { background: var(--rc-soft); }
+  .pick-item input { margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: var(--rc); }
+  .pick-empty { padding: 12px; font-size: 12px; color: var(--muted); }
+  .hint { margin: 7px 16px 0; font-size: 11.5px; color: var(--ink-soft); line-height: 1.4; }
+  .actions { padding: 16px; background: var(--side); }
+
+  /* ---------- buttons ---------- */
+  button { font: inherit; font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 8px; border: none; background: var(--dark); color: #fff; cursor: pointer; width: 100%; letter-spacing: .03em; }
+  button:hover { background: var(--darker); }
+  button.small { width: auto; padding: 8px 16px; font-size: 12px; }
+  /* download buttons: contrast colour */
+  button.dl { background: var(--dl); color: #fff; box-shadow: 0 3px 8px rgba(242,106,27,.4); text-transform: uppercase; letter-spacing: .06em; border: 2px solid #fff3ea; }
+  button.dl::before { content: "\2193\00a0"; font-weight: 900; }
+  button.dl:hover { background: var(--dl-dark); transform: translateY(-1px); }
+
+  /* ---------- results ---------- */
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--dark); border-radius: 12px; padding: 16px 22px; min-width: 170px; flex: 1; box-shadow: 0 3px 10px rgba(15,30,55,.08); }
+  .stat:nth-child(1) { border-top-color: #0d9488; }
+  .stat:nth-child(2) { border-top-color: #2563eb; }
+  .stat:nth-child(3) { border-top-color: var(--gold); }
+  .stat .n { font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--dark); }
+  .stat .l { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px rgba(15,30,55,.08); margin-bottom: 22px; }
+  .panel-head { padding: 14px 18px; background: var(--dark); border-bottom: 4px solid var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .panel-head h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #fff; font-weight: 800; }
+  .scroll { max-height: 540px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #fff; padding: 11px 14px; background: #2b4468; position: sticky; top: 0; white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f3f6fa; }
+  tbody tr:hover { background: #e8f0fb; }
+  .num { text-align: right; }
+  tr.total td { font-weight: 800; color: var(--ink); background: #fbeed0; border-top: 2px solid var(--gold); }
+  .bar { display: inline-block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #0d9488, #2563eb); vertical-align: middle; margin-right: 8px; }
+  .placeholder { padding: 56px 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  .note { padding: 12px 18px; font-size: 12.5px; color: var(--ink-soft); border-bottom: 1px solid var(--line-soft); background: #f8fafc; }
+  .note.foot { border-bottom: none; border-top: 1px solid var(--line-soft); }
+  .dl-body { padding: 22px 20px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .item-pill { display: inline-block; background: #e8eef6; border: 1px solid #c3d0e0; border-radius: 999px; padding: 2px 10px; margin: 3px 4px 0 0; font-size: 12px; color: var(--ink); }
+  .minrow { padding: 12px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; align-items: stretch; --rc: #0f4c81; --rc-soft: #dbe8f6; border-bottom: 1px solid var(--line-soft); }
+  .minrow:empty { display: none; }
+  .dl-count { font-size: 34px; font-weight: 800; color: var(--dark); line-height: 1; }
+  .dl-count small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="banner"><h1>OFFICE OF DIRECTOR (REGISTRATIONS)</h1></div>
+<div class="tabs"><a class="tab-btn" href="Student_Registration.html">Student Registration</a><a class="tab-btn" href="Course_Count.html">Course Count</a><a class="tab-btn active" href="Course_Coordinators.html">Course Coordinators</a></div>
+<div class="tab-panel active" id="panel-p3"></div>
+
+<script>
+// REG holds lookup tables (uids, names, codes, descs, buckets, depts, natures, terms) and one unique
+// registration record per position i in the flat arrays REG.u / c / d / b / o / n / t / r / y / ss / cp
+// (y = study year index; REG.rg[student] = regulation index)
+// (student, course code, course desc, bucket, offered-to dept, course nature, term) - all table indexes.
+const TAB = "p3";   // which single page this file shows: p1 | p2 | p3
+const PAYLOAD = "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";   // deflate-compressed JSON {reg, coord}, base64 encoded (keeps the file small)
+let REG = null, COORD = null;
+let IDX = null;
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function csvCell(v) {
+  const s = String(v == null ? '' : v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function saveCSV(rows, fileName) {
+  if (!rows || !rows.length) return;
+  const blob = new Blob(['﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fileName;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function init() {
+  if (TAB === 'p3') { makeCoordPage(); return; }
+  if (!REG || !REG.u || !REG.u.length) {
+    const msg = '<main><div class="panel"><div class="placeholder">No course registration data was found (INPUT_SRC.xlsx was missing or lacks a required column when this page was generated).</div></div></main>';
+    document.getElementById('panel-' + TAB).innerHTML = msg;
+    return;
+  }
+  const deptStudents = new Map();
+  const codeNat = new Map(), descNat = new Map(), bucketNat = new Map();
+  for (let i = 0; i < REG.u.length; i++) {
+    const o = REG.hd[REG.u[i]], c = REG.c[i], d = REG.d[i], b = REG.b[i], n = REG.n[i];   // o = student's home department
+    if (!deptStudents.has(o)) deptStudents.set(o, new Set());
+    deptStudents.get(o).add(REG.u[i]);
+    if (REG.codes[c])   { if (!codeNat.has(c)) codeNat.set(c, new Set()); codeNat.get(c).add(n); }
+    if (REG.descs[d])   { if (!descNat.has(d)) descNat.set(d, new Set()); descNat.get(d).add(n); }
+    if (REG.buckets[b]) { if (!bucketNat.has(b)) bucketNat.set(b, new Set()); bucketNat.get(b).add(n); }
+  }
+  const termAY = [], termSem = [];
+  REG.terms.forEach(tm => { const sp = tm.indexOf(' '); termAY.push(sp < 0 ? tm : tm.slice(0, sp)); termSem.push(sp < 0 ? '' : tm.slice(sp + 1)); });
+  const semOrder = ['Odd Sem', 'Even Sem', 'Summer Term'];
+  const ays = Array.from(new Set(termAY)).sort();
+  const sems = Array.from(new Set(termSem)).sort((a, b) => (semOrder.indexOf(a) < 0 ? 99 : semOrder.indexOf(a)) - (semOrder.indexOf(b) < 0 ? 99 : semOrder.indexOf(b)));
+  IDX = { deptStudents, codeNat, descNat, bucketNat, ays, sems,
+          tAY: termAY.map(x => ays.indexOf(x)), tSem: termSem.map(x => sems.indexOf(x)) };
+  window['PG_' + TAB] = makePage(TAB, TAB === 'p2');
+}
+
+// One page = sidebar (Course Nature chips + searchable checkbox lists) + results.
+// Page 1 (Student Registration): count table + student/course details list.
+// Page 2 (COURSE COUNT): adds a Course Bucket list and a separate student count per ticked item.
+function makePage(p, hasBucket) {
+  const G = 'PG_' + p;
+  const st = { natures: new Set(), years: new Set(), regs: new Set(), ays: new Set(), sems: new Set(), statuses: new Set(), codes: new Set(), descs: new Set(), buckets: new Set() };
+  const lists = [
+    { key: 'codes', title: 'Course Code', labels: REG.codes, nat: IDX.codeNat },
+    { key: 'descs', title: 'Course Desc', labels: REG.descs, nat: IDX.descNat },
+  ];
+  if (hasBucket) lists.push({ key: 'buckets', title: 'Course Bucket', labels: REG.buckets, nat: IDX.bucketNat });
+  const $ = id => document.getElementById(p + '_' + id);
+  let lastMatched = [];
+  let csvCount = [];
+  let itemRecords = [], allTickedStudents = new Set();
+
+  const statusSection = '<div class="sb-section rg-status"><div class="sb-title"><span>Status</span><span class="cnt" id="' + p + '_statusCnt"></span></div>' +
+    '<div class="chip-row" id="' + p + '_statusChips"></div></div>';
+  let side = '<aside class="sidebar"><div class="sidebar-title">Search &amp; Filters</div>' + (hasBucket ? '' :
+    '<div class="sb-section rg-natures"><div class="sb-title"><span>Course Nature</span><span class="cnt" id="' + p + '_natCnt"></span></div>' +
+    '<div class="chip-row" id="' + p + '_natureChips"></div></div>') +
+    '<div class="sb-section rg-years"><div class="sb-title"><span>Study Year</span><span class="cnt" id="' + p + '_yearCnt"></span></div>' +
+    '<div class="chip-row" id="' + p + '_yearChips"></div></div>' +
+    '<div class="sb-section rg-regs"><div class="sb-title"><span>Regulation</span><span class="cnt" id="' + p + '_regCnt"></span></div>' +
+    '<div class="chip-row" id="' + p + '_regChips"></div></div>' + (hasBucket ? statusSection : '') + (hasBucket ? '' :
+    '<div class="sb-section rg-ays"><div class="sb-title"><span>Academic Year</span><span class="cnt" id="' + p + '_ayCnt"></span></div>' +
+    '<div class="chip-row" id="' + p + '_ayChips"></div></div>' +
+    '<div class="sb-section rg-sems"><div class="sb-title"><span>Semester</span><span class="cnt" id="' + p + '_semCnt"></span></div>' +
+    '<div class="chip-row" id="' + p + '_semChips"></div></div>' + statusSection);
+  lists.forEach(L => {
+    side += '<div class="sb-section rg-' + L.key + '"><div class="sb-title"><span>' + L.title + '</span><span class="cnt" id="' + p + '_cnt_' + L.key + '"></span></div>' +
+      '<input type="text" id="' + p + '_search_' + L.key + '" placeholder="Search ' + L.title.toLowerCase() + '..." oninput="' + G + ".renderList('" + L.key + "')" + '">' +
+      '<div class="pick-list" id="' + p + '_list_' + L.key + '"></div></div>';
+  });
+  side += '<div class="actions"><button onclick="' + G + '.clearAll()">Clear all</button></div></aside>';
+  document.getElementById('panel-' + p).innerHTML = side +
+    '<main><div id="' + p + '_stats"></div><div id="' + p + '_results"></div><div id="' + p + '_extra"></div></main>';
+
+  const natOk = ns => !st.natures.size || Array.from(ns).some(n => st.natures.has(n));
+
+  function renderNatureChips() {
+    if (hasBucket) return;          // the COURSE COUNT tab has no Course Nature filter
+    $('natureChips').innerHTML = REG.natures.map((v, i) =>
+      '<div class="chip' + (st.natures.has(i) ? ' active' : '') + '" onclick="' + G + '.toggleNature(' + i + ')">' + esc(v) + '</div>').join('');
+    $('natCnt').textContent = st.natures.size ? st.natures.size + ' selected' : '';
+  }
+
+  // Study Year and Regulation chips (Regulation = first two digits of the University ID, e.g. 2300040101 -> R-23)
+  function renderDemoChips() {
+    $('yearChips').innerHTML = REG.years.map((v, i) =>
+      '<div class="chip' + (st.years.has(i) ? ' active' : '') + '" onclick="' + G + ".toggleDemo('years'," + i + ')">Year ' + esc(v) + '</div>').join('');
+    $('yearCnt').textContent = st.years.size ? st.years.size + ' selected' : '';
+    $('regChips').innerHTML = REG.regs.map((v, i) =>
+      '<div class="chip' + (st.regs.has(i) ? ' active' : '') + '" onclick="' + G + ".toggleDemo('regs'," + i + ')">' + esc(v) + '</div>').join('');
+    $('regCnt').textContent = st.regs.size ? st.regs.size + ' selected' : '';
+    $('statusChips').innerHTML = REG.statuses.map((v, i) =>
+      '<div class="chip' + (st.statuses.has(i) ? ' active' : '') + '" onclick="' + G + ".toggleDemo('statuses'," + i + ')">' + esc(v) + '</div>').join('');
+    $('statusCnt').textContent = st.statuses.size ? st.statuses.size + ' selected' : '';
+    if (!hasBucket) {
+      $('ayChips').innerHTML = IDX.ays.map((v, i) =>
+        '<div class="chip' + (st.ays.has(i) ? ' active' : '') + '" onclick="' + G + ".toggleDemo('ays'," + i + ')">' + esc(v) + '</div>').join('');
+      $('ayCnt').textContent = st.ays.size ? st.ays.size + ' selected' : '';
+      $('semChips').innerHTML = IDX.sems.map((v, i) =>
+        '<div class="chip' + (st.sems.has(i) ? ' active' : '') + '" onclick="' + G + ".toggleDemo('sems'," + i + ')">' + esc(v) + '</div>').join('');
+      $('semCnt').textContent = st.sems.size ? st.sems.size + ' selected' : '';
+    }
+  }
+  function toggleDemo(key, i) {
+    if (st[key].has(i)) st[key].delete(i); else st[key].add(i);
+    renderDemoChips(); render();
+  }
+  // A record passes when it is in a ticked Study Year and a ticked Regulation (when any are ticked).
+  const demoOk = i => (!st.years.size || st.years.has(REG.y[i])) && (!st.regs.size || st.regs.has(REG.rg[REG.u[i]])) &&
+                      (!st.ays.size || st.ays.has(IDX.tAY[REG.t[i]])) && (!st.sems.size || st.sems.has(IDX.tSem[REG.t[i]])) &&
+                      (!st.statuses.size || st.statuses.has(REG.ss[i]));
+  const hasDemo = () => st.years.size || st.regs.size || st.ays.size || st.sems.size || st.statuses.size;
+
+  function renderList(key) {
+    const L = lists.find(x => x.key === key);
+    const q = ($('search_' + key).value || '').trim().toLowerCase();
+    const keys = Array.from(L.nat.keys()).sort((a, b) => a - b);
+    let html = '', shown = 0;
+    keys.forEach(i => {
+      if (!natOk(L.nat.get(i))) return;
+      if (q && !L.labels[i].toLowerCase().includes(q)) return;
+      shown++;
+      html += '<label class="pick-item"><input type="checkbox"' + (st[key].has(i) ? ' checked' : '') +
+        ' onchange="' + G + ".toggle('" + key + "'," + i + ')"><span>' + esc(L.labels[i]) + '</span></label>';
+    });
+    $('list_' + key).innerHTML = shown ? html : '<div class="pick-empty">No matches.</div>';
+    $('cnt_' + key).textContent = st[key].size ? st[key].size + ' selected' : '';
+  }
+
+  function toggleNature(i) {
+    if (st.natures.has(i)) st.natures.delete(i); else st.natures.add(i);
+    lists.forEach(L => Array.from(st[L.key]).forEach(x => { if (!natOk(L.nat.get(x))) st[L.key].delete(x); }));
+    renderNatureChips(); lists.forEach(L => renderList(L.key)); render();
+  }
+  function toggle(key, i) {
+    if (st[key].has(i)) st[key].delete(i); else st[key].add(i);
+    $('cnt_' + key).textContent = st[key].size ? st[key].size + ' selected' : '';
+    render();
+  }
+  function clearAll() {
+    st.natures.clear(); st.years.clear(); st.regs.clear(); st.ays.clear(); st.sems.clear(); st.statuses.clear(); lists.forEach(L => { st[L.key].clear(); $('search_' + L.key).value = ''; });
+    renderDemoChips(); renderNatureChips(); lists.forEach(L => renderList(L.key)); render();
+  }
+
+  // A record counts when it is in a ticked Course Nature (if any) and matches a ticked
+  // Course Code OR Course Desc OR Course Bucket (if any of those are ticked).
+  function render() {
+    const anyCourse = st.codes.size || st.descs.size || st.buckets.size;
+    const anyDemo = hasDemo();
+    // Total students: everyone, or - when a Study Year / Regulation is ticked - only the students who match it
+    let deptTot = IDX.deptStudents, total = REG.total_students;
+    if (anyDemo) {
+      deptTot = new Map(); const all = new Set();
+      for (let i = 0; i < REG.u.length; i++) {
+        if (!demoOk(i)) continue;
+        all.add(REG.u[i]);
+        const hd = REG.hd[REG.u[i]];
+        let s = deptTot.get(hd);
+        if (!s) { s = new Set(); deptTot.set(hd, s); }
+        s.add(REG.u[i]);
+      }
+      total = all.size;
+    }
+    if (!st.natures.size && !anyCourse && !anyDemo) {
+      $('stats').innerHTML = '<div class="stats"><div class="stat"><div class="n">' + total.toLocaleString() + '</div><div class="l">Total students</div></div></div>';
+      $('results').innerHTML = '<div class="panel"><div class="placeholder">Tick ' + (hasBucket ? 'a Course Code, Course Desc or Course Bucket' : 'a Course Nature') + (hasBucket ? '' : ', Course Code or Course Desc') + ' (and, if you like, a Study Year, Regulation' + (hasBucket ? ' or Status' : ', Academic Year, Semester or Status') + ') on the left to see the student counts.</div></div>';
+      $('extra').innerHTML = '';
+      lastMatched = []; csvCount = [];
+      return;
+    }
+
+    const matchedStudents = new Set(), byDept = new Map();
+    const matched = [];
+    for (let i = 0; i < REG.u.length; i++) {
+      if (anyDemo && !demoOk(i)) continue;
+      if (st.natures.size && !st.natures.has(REG.n[i])) continue;
+      if (anyCourse && !(st.codes.has(REG.c[i]) || st.descs.has(REG.d[i]) || (hasBucket && st.buckets.has(REG.b[i])))) continue;
+      const u = REG.u[i], o = REG.hd[REG.u[i]];
+      matched.push(i); matchedStudents.add(u);
+      let b = byDept.get(o);
+      if (!b) { b = { stu: new Set() }; byDept.set(o, b); }
+      b.stu.add(u);
+    }
+    lastMatched = matched;
+
+    const tR = matchedStudents.size, pctAll = total ? tR * 100 / total : 0;
+    $('stats').innerHTML = '<div class="stats">' +
+      '<div class="stat"><div class="n">' + tR.toLocaleString() + '</div><div class="l">Students registered</div></div>' +
+      '<div class="stat"><div class="n">' + total.toLocaleString() + '</div><div class="l">Total students</div></div>' +
+      '<div class="stat"><div class="n">' + pctAll.toFixed(1) + '%</div><div class="l">Registered out of total</div></div>' +
+      '</div>';
+
+    const deptIdx = Array.from(deptTot.keys()).sort((a, b) => a - b);
+    let html = '<div class="panel"><div class="panel-head"><h2>Registered vs Total Students by Offered To</h2>' +
+      '<button class="small dl" onclick="' + G + '.downloadCount()">Download CSV</button></div>' +
+      '<table><thead><tr><th>Offered To</th><th class="num">Total Students</th><th class="num">Registered Students</th>' + '<th class="num">Not Registered</th><th>% Registered</th></tr></thead><tbody>';
+    csvCount = [['Offered To', 'Total Students', 'Registered Students', 'Not Registered', '% Registered']];
+    deptIdx.forEach(o => {
+      const name = REG.depts[o], t = deptTot.get(o).size, b = byDept.get(o);
+      const reg = b ? b.stu.size : 0, pct = t ? reg * 100 / t : 0;
+      html += '<tr><td>' + esc(name) + '</td><td class="num">' + t.toLocaleString() + '</td><td class="num"><b>' + reg.toLocaleString() +
+        '</b></td><td class="num">' + (t - reg).toLocaleString() +
+        '</td><td><span class="bar" style="width:' + Math.round(pct * 0.8) + 'px"></span>' + pct.toFixed(1) + '%</td></tr>';
+      csvCount.push([name, t, reg, t - reg, pct.toFixed(1) + '%']);
+    });
+    html += '<tr class="total"><td>Total</td><td class="num">' + total.toLocaleString() + '</td><td class="num">' + tR.toLocaleString() +
+      '</td><td class="num">' + (total - tR).toLocaleString() +
+      '</td><td>' + pctAll.toFixed(1) + '%</td></tr></tbody></table>' +
+      '<div class="note foot"><b>Registered Students</b> = distinct students. Each student is counted once, under the department (Offered To) of their highest Study Year, so the department rows add up to the total.' + (anyDemo ? ' <b>Total Students</b> counts only students in the ticked ' + [st.years.size ? 'Study Year' : '', st.regs.size ? 'Regulation' : '', st.ays.size ? 'Academic Year' : '', st.sems.size ? 'Semester' : '', st.statuses.size ? 'Status' : ''].filter(Boolean).join(' and ') + '.' : '') + ' Repeated rows and the L / T / P / S component rows in the source file are merged and never counted twice.</div></div>';
+    csvCount.push(['Total', total, tR, total - tR, pctAll.toFixed(1) + '%']);
+    $('results').innerHTML = html;
+
+    if (hasBucket) renderItems(); else renderDetails();
+  }
+
+  // ---------- Page 1: student & course details under the count table ----------
+  function detailRow(i) {
+    return [REG.uids[REG.u[i]], REG.names[REG.u[i]], REG.codes[REG.c[i]], REG.descs[REG.d[i]], REG.buckets[REG.b[i]],
+            REG.depts[REG.o[i]], REG.natures[REG.n[i]], REG.refs[REG.r[i]], REG.terms[REG.t[i]], 'Year ' + REG.years[REG.y[i]], REG.regs[REG.rg[REG.u[i]]], REG.statuses[REG.ss[i]]];
+  }
+  const DETAIL_HEAD = ['University ID', 'Student Name', 'Course Code', 'Course Desc', 'Course Bucket', 'Offered To', 'Course Nature', 'Course Ref ID', 'Term', 'Study Year', 'Regulation', 'Status'];
+
+  function renderDetails() {
+    const MAX = 500;
+    let html = '<div class="panel"><div class="panel-head"><h2>Student &amp; Course Details</h2>' +
+      '<button class="small dl" onclick="' + G + '.downloadDetails()">Download CSV</button></div>' +
+      '<div class="note">' + (lastMatched.length > MAX
+        ? 'Showing the first ' + MAX.toLocaleString() + ' of ' + lastMatched.length.toLocaleString() + ' records. Use Download CSV to get all of them.'
+        : lastMatched.length.toLocaleString() + ' record' + (lastMatched.length === 1 ? '' : 's')) + '</div>' +
+      '<div class="scroll"><table><thead><tr>' + DETAIL_HEAD.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
+    for (let k = 0; k < Math.min(MAX, lastMatched.length); k++) {
+      html += '<tr>' + detailRow(lastMatched[k]).map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
+    }
+    html += '</tbody></table></div></div>';
+    $('extra').innerHTML = html;
+  }
+  function downloadDetails() {
+    if (!lastMatched.length) return;
+    const rows = [DETAIL_HEAD];
+    lastMatched.forEach(i => rows.push(detailRow(i)));
+    saveCSV(rows, 'StudentRegistration_Details.csv');
+  }
+
+  // ---------- COURSE COUNT tab: students common to several ticked courses / descs / buckets ----------
+  let minCommon = 2, lastItems = [], lastStuItems = new Map();
+  function setMin(k) { minCommon = k; renderItems(); }
+
+  function renderItems() {
+    const items = [];       // one entry per ticked Course Code / Course Desc / Course Bucket
+    const addItems = (set, labels, matchFn) => Array.from(set).forEach(x => items.push({ label: labels[x] || '(blank)', match: matchFn(x), stu: new Set() }));
+    addItems(st.codes, REG.codes, x => i => REG.c[i] === x);
+    addItems(st.descs, REG.descs, x => i => REG.d[i] === x);
+    addItems(st.buckets, REG.buckets, x => i => REG.b[i] === x);
+    const N = items.length;
+    const recs = [];
+    for (let i = 0; i < REG.u.length; i++) {
+      if (hasDemo() && !demoOk(i)) continue;
+      let hit = false;
+      for (const it of items) {
+        if (!it.match(i)) continue;
+        hit = true; it.stu.add(REG.u[i]);
+      }
+      if (hit) recs.push(i);
+    }
+    // for every student: which of the ticked items they registered for
+    const stuItems = new Map();
+    items.forEach((it, k) => it.stu.forEach(u => { let a = stuItems.get(u); if (!a) { a = []; stuItems.set(u, a); } a.push(k); }));
+    const atLeast = new Array(N + 2).fill(0);                // atLeast[k] = students registered in k or more ticked items
+    stuItems.forEach(a => { for (let k = 1; k <= a.length; k++) atLeast[k]++; });
+
+    // "common" = registered in at least `minCommon` of the ticked items (default 2 = more than one course)
+    const need = Math.min(Math.max(minCommon, 1), Math.max(N, 1));
+    allTickedStudents = new Set();
+    stuItems.forEach((a, u) => { if (a.length >= need) allTickedStudents.add(u); });
+    itemRecords = recs.filter(i => allTickedStudents.has(REG.u[i]));
+    lastItems = items; lastStuItems = stuItems;
+    const n = allTickedStudents.size;
+
+    const stuDept = new Map();
+    itemRecords.forEach(i => {
+      const u = REG.u[i];
+      if (!stuDept.has(u)) stuDept.set(u, new Set());
+      stuDept.get(u).add(REG.depts[REG.o[i]]);
+    });
+
+    const perItem = items.map(it => '<span class="item-pill">' + esc(it.label) + ' <b>' + it.stu.size.toLocaleString() + '</b></span>').join('');
+    let chips = '';
+    for (let k = 2; k <= N; k++) {
+      chips += '<div class="chip' + (need === k ? ' active' : '') + '" onclick="' + G + '.setMin(' + k + ')">' +
+        (k === N ? 'All ' + N : k + ' or more') + ' &middot; ' + atLeast[k].toLocaleString() + '</div>';
+    }
+    if (N === 1) chips = '<div class="chip active">' + atLeast[1].toLocaleString() + ' students</div>';
+
+    let html = '<div class="panel"><div class="panel-head"><h2>Download &ndash; Common Students</h2></div>' +
+      '<div class="note">A student is <b>common</b> when registered in <b>' + (need === N && N > 1 ? 'every one of' : 'at least ' + need + ' of') + ' the ' + N + ' ticked item' + (N === 1 ? '' : 's') +
+      '</b> (course code / desc / bucket). Pick how many courses a student must share: ' + '</div>' +
+      '<div class="minrow">' + chips + '</div>' +
+      '<div class="note" style="border-top:1px solid var(--line-soft)">Students registered in each ticked item: ' + perItem + '</div>' +
+      '<div class="dl-body"><div class="dl-count">' + n.toLocaleString() + '<small>common student' + (n === 1 ? '' : 's') + '</small></div>' +
+      '<button class="small dl" ' + (n ? '' : 'disabled style="opacity:.5; cursor:not-allowed;" ') + 'onclick="' + G + '.downloadSrc()">Download &ndash; source format</button>' +
+      '<button class="small dl" ' + (n ? '' : 'disabled style="opacity:.5; cursor:not-allowed;" ') + 'onclick="' + G + '.downloadSummary()">Download &ndash; students &times; courses summary</button></div>';
+    if (!n) {
+      html += '<div class="note foot">No student is registered in ' + (need === N ? 'all ' : 'at least ' + need + ' of the ') + N + ' ticked items' +
+        (hasDemo() ? ' &ndash; a Study Year / Regulation filter is ticked and is narrowing the result, so try clearing it.' : '. Try a lower number above.') + '</div>';
+    } else {
+      const ids = Array.from(allTickedStudents).sort((a, b) => (stuItems.get(b).length - stuItems.get(a).length) || (a - b)), MAX = 100;
+      html += '<div class="note foot">' + (n > MAX ? 'First ' + MAX + ' of ' + n.toLocaleString() + ' common students shown (most shared courses first). The downloads have all of them.' : 'Common students (most shared courses first):') + '</div>' +
+        '<div class="scroll" style="max-height:380px;"><table><thead><tr><th>University ID</th><th>Student Name</th><th>Offered To</th><th>Regulation</th><th class="num">Ticked Items Registered</th><th>Registered In</th></tr></thead><tbody>' +
+        ids.slice(0, MAX).map(u => '<tr><td>' + esc(REG.uids[u]) + '</td><td>' + esc(REG.names[u]) + '</td><td>' +
+          esc(Array.from(stuDept.get(u) || []).sort().join(', ')) + '</td><td>' + esc(REG.regs[REG.rg[u]]) + '</td><td class="num"><b>' + stuItems.get(u).length + '</b></td><td>' +
+          stuItems.get(u).map(k => '<span class="item-pill">' + esc(items[k].label) + '</span>').join('') + '</td></tr>').join('') +
+        '</tbody></table></div>';
+    }
+    $('extra').innerHTML = html + '</div>';
+  }
+
+  function downloadSummary() {
+    const items = lastItems;
+    const rows = [['University ID', 'Student Name', 'Offered To', 'Regulation', 'Ticked Items Registered', 'Registered In'].concat(items.map(it => it.label))];
+    const stuDept = new Map();
+    itemRecords.forEach(i => { const u = REG.u[i]; if (!stuDept.has(u)) stuDept.set(u, new Set()); stuDept.get(u).add(REG.depts[REG.o[i]]); });
+    Array.from(allTickedStudents).sort((a, b) => (lastStuItems.get(b).length - lastStuItems.get(a).length) || (a - b)).forEach(u => {
+      const have = new Set(lastStuItems.get(u));
+      rows.push([REG.uids[u], REG.names[u], Array.from(stuDept.get(u) || []).sort().join('; '), REG.regs[REG.rg[u]], have.size,
+                 Array.from(have).sort((a, b) => a - b).map(k => items[k].label).join('; ')].concat(items.map((_, k) => have.has(k) ? 'Yes' : '')));
+    });
+    if (rows.length > 1) saveCSV(rows, 'CourseCount_CommonStudents_Summary.csv');
+  }
+
+  // ---------- Download in the same layout as the INPUT_SRC file (one row per L / T / P / S component) ----------
+  const SRC_HEAD = ['ProfileID', 'University ID', 'Name', 'CourseCode', 'LTPS', 'CourseDesc', 'Bucket Group', 'Course Nature', 'AcademicYear',
+                    'Semester', 'Study Year', 'Section', 'RegisterDate', 'course ref id', 'Offered To', 'Offered By', 'STATUS'];
+  function srcRowsFor(i, out) {
+    const term = REG.terms[REG.t[i]], sp = term.indexOf(' ');
+    const year = sp < 0 ? term : term.slice(0, sp), sem = sp < 0 ? '' : term.slice(sp + 1);
+    REG.comps[REG.cp[i]].split(';').forEach(cs => {
+      const f = cs.split('|');                       // LTPS | Section | RegisterDate | Offered By | STATUS | Study Year
+      out.push([REG.profiles[REG.u[i]], REG.uids[REG.u[i]], REG.names[REG.u[i]], REG.codes[REG.c[i]], f[0], REG.descs[REG.d[i]],
+                REG.buckets[REG.b[i]], REG.natures[REG.n[i]], year, sem, f[5], f[1], f[2], REG.refs[REG.r[i]], REG.depts[REG.o[i]], f[3], f[4]]);
+    });
+  }
+  function downloadSrc() {
+    // rows of the students who registered for every ticked item, in the INPUT_SRC layout
+    const rows = [SRC_HEAD];
+    itemRecords.forEach(i => { if (allTickedStudents.has(REG.u[i])) srcRowsFor(i, rows); });
+    if (rows.length === 1) return;
+    saveCSV(rows, 'CourseCount_CommonStudents_SRC.csv');
+  }
+
+  const api = { renderList, toggleNature, toggle, toggleDemo, clearAll,
+    downloadCount: () => saveCSV(csvCount, hasBucket ? 'CourseCount_ByDepartment.csv' : 'StudentRegistration_ByDepartment.csv'),
+    downloadDetails, downloadSrc, downloadSummary, setMin };
+  renderDemoChips(); renderNatureChips(); lists.forEach(L => renderList(L.key)); render();
+  return api;
+}
+
+// ---------- COURSE COORDINATORS tab: Parent PCMCID -> connected Child PCMCIDs ----------
+// COORD.rows = [parent, child, parentDept, childDept, courseCode, courseName, year]
+function makeCoordPage() {
+  const panel = document.getElementById('panel-p3');
+  if (!COORD || !COORD.rows || !COORD.rows.length) {
+    panel.innerHTML = '<main><div class="panel"><div class="placeholder">No parent / child data was found (PARENT_CHILD_DETAILS.xlsx was missing or lacks a required column when this page was generated).</div></div></main>';
+    return;
+  }
+  const rows = COORD.rows;
+  const codes = Array.from(new Set(rows.map(r => r[4]))).sort();
+  const chosen = new Set();
+  let shown = [];
+  const $ = id => document.getElementById('p3_' + id);
+
+  panel.innerHTML = '<aside class="sidebar"><div class="sidebar-title">Search &amp; Filters</div>' +
+    '<div class="sb-section rg-parent"><div class="sb-title"><span>Parent PCMCID</span></div>' +
+    '<input type="text" id="p3_parent" placeholder="Type a Parent PCMCID..." oninput="PG_p3.render()" inputmode="numeric">' +
+    '<div class="hint">Shows every Child PCMCID connected to it. Several IDs can be separated by a comma or space.</div></div>' +
+    '<div class="sb-section rg-child"><div class="sb-title"><span>Child PCMCID</span></div>' +
+    '<input type="text" id="p3_child" placeholder="Type a Child PCMCID..." oninput="PG_p3.render()" inputmode="numeric">' +
+    '<div class="hint">Shows the Parent PCMCID it belongs to.</div></div>' +
+    '<div class="sb-section rg-codes"><div class="sb-title"><span>Course Code</span><span class="cnt" id="p3_codeCnt"></span></div>' +
+    '<input type="text" id="p3_codeSearch" placeholder="Search course code..." oninput="PG_p3.renderCodes()">' +
+    '<div class="pick-list" id="p3_codeList"></div></div>' +
+    '<div class="actions"><button onclick="PG_p3.clearAll()">Clear all</button></div></aside>' +
+    '<main><div id="p3_stats"></div><div id="p3_results"></div></main>';
+
+  const tokens = s => (s || '').split(/[\s,;]+/).filter(Boolean);
+
+  function renderCodes() {
+    const q = ($('codeSearch').value || '').trim().toLowerCase();
+    const list = codes.filter(c => !q || c.toLowerCase().includes(q));
+    $('codeList').innerHTML = list.length ? list.map(c =>
+      '<label class="pick-item"><input type="checkbox"' + (chosen.has(c) ? ' checked' : '') + ' onchange="PG_p3.toggleCode(this.getAttribute(\'data-c\'))" data-c="' + esc(c) + '"><span>' + esc(c) + '</span></label>').join('')
+      : '<div class="pick-empty">No matches.</div>';
+    $('codeCnt').textContent = chosen.size ? chosen.size + ' selected' : '';
+  }
+  function toggleCode(c) {
+    if (chosen.has(c)) chosen.delete(c); else chosen.add(c);
+    $('codeCnt').textContent = chosen.size ? chosen.size + ' selected' : '';
+    render();
+  }
+  function clearAll() {
+    chosen.clear(); $('parent').value = ''; $('child').value = ''; $('codeSearch').value = '';
+    renderCodes(); render();
+  }
+
+  const HEAD = ['Parent PCMCID', 'Child PCMCID', 'Parent Department', 'Child Department', 'Course Code', 'Course Name', 'Year'];
+  const rowOut = r => [r[0], r[1], r[2], r[3], r[4], r[5], 'Year ' + r[6]];
+
+  function render() {
+    const pt = tokens($('parent').value), ct = tokens($('child').value);
+    shown = rows.filter(r =>
+      (!pt.length || pt.some(t => String(r[0]).startsWith(t))) &&
+      (!ct.length || ct.some(t => String(r[1]).startsWith(t))) &&
+      (!chosen.size || chosen.has(r[4])));
+    shown.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+    const parents = new Set(shown.map(r => r[0])), children = new Set(shown.map(r => r[1]));
+    $('stats').innerHTML = '<div class="stats">' +
+      '<div class="stat"><div class="n">' + parents.size.toLocaleString() + '</div><div class="l">Parent PCMCIDs</div></div>' +
+      '<div class="stat"><div class="n">' + children.size.toLocaleString() + '</div><div class="l">Child PCMCIDs</div></div>' +
+      '<div class="stat"><div class="n">' + shown.length.toLocaleString() + '</div><div class="l">Parent &ndash; Child links</div></div></div>';
+    const MAX = 500;
+    let html = '<div class="panel"><div class="panel-head"><h2>Parent &ndash; Child Details</h2>' +
+      '<button class="small dl" onclick="PG_p3.download()">Download CSV</button></div>' +
+      '<div class="note">' + (shown.length > MAX ? 'Showing the first ' + MAX + ' of ' + shown.length.toLocaleString() + ' links. Use Download CSV to get all of them.' : shown.length.toLocaleString() + ' link' + (shown.length === 1 ? '' : 's')) + '</div>';
+    if (!shown.length) {
+      html += '<div class="placeholder">No Parent / Child PCMCID matches the filters.</div>';
+    } else {
+      html += '<div class="scroll"><table><thead><tr>' + HEAD.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+        shown.slice(0, MAX).map(r => '<tr>' + rowOut(r).map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    }
+    $('results').innerHTML = html + '</div>';
+  }
+  function download() {
+    if (!shown.length) return;
+    saveCSV([HEAD].concat(shown.map(rowOut)), 'CourseCoordinators_ParentChild.csv');
+  }
+
+  window.PG_p3 = { render, renderCodes, toggleCode, clearAll, download };
+  renderCodes(); render();
+}
+
+// Decompress the embedded payload (browser built-in DecompressionStream), then start the page.
+async function loadPayload() {
+  const bin = atob(PAYLOAD), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const text = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  const d = JSON.parse(text);
+  REG = d.reg; COORD = d.coord;
+}
+(async function () {
+  try {
+    await loadPayload();
+    init();
+  } catch (e) {
+    document.getElementById('panel-' + TAB).innerHTML = '<main><div class="panel"><div class="placeholder">This page could not load its data (' + esc(e && e.message) +
+      '). Please open it in an up-to-date Chrome, Edge, Firefox or Safari.</div></div></main>';
+  }
+})();
+</script>
+</body>
+</html>
